@@ -1,0 +1,57 @@
+ARIF HOSSEN
+Full Stack Developer
+Phone: 01309699100
+Email: 22303050@iubat.edu
+Location: Dhaka, Gazipur
+LinkedIn: linkedin.com/in/Arifhossen
+GitHub: github.com/GithubArifhoss0181
+
+PROFESSIONAL SUMMARY
+Motivated Full Stack Engineer and CSE undergraduate (Expected 2026) with hands-on experience building scalable web applications using Next.js, React, Node.js, Express, PostgreSQL, and Prisma. Strong understanding of RESTful APIs, database design, and Git-based workflows. Eager to contribute to real-world product development.
+
+TECHNICAL SKILLS
+Frontend: Next.js (App Router), React.js, Tailwind CSS, TypeScript, TanStack Query, Axios
+Backend: Node.js, Express.js
+Database & ORM: PostgreSQL, Prisma ORM, MongoDB
+Tools & Security: JWT Auth, Stripe Integration, Git, RESTful APIs, OAuth, AI-assisted workflows, Prompt Engineering
+
+EXPERIENCE
+Campus Ambassador, ICT Olympiad Bangladesh
+Jan 2024 - Jul 2025
+Contributed to tech-related initiatives and community building. Promoted technology education and programming competitions among students. Organized outreach and increased student participation.
+
+Leadership Activity: IUBAT IT Society
+Jan 2023 - Jan 2024
+Contributed to student-focused technology and programming initiatives.
+
+PROJECTS
+1) EcoSpark Hub | Full Stack Sustainability Portal
+- Built a full-stack app using Node.js, Express, TypeScript, and Next.js (App Router)
+- Integrated Stripe payments + webhooks for idea access control
+- Developed voting system, nested comments, filtering, and sorting
+- Implemented role-based dashboards (Admin and Member)
+- Managed database with Prisma ORM + PostgreSQL
+
+2) Medistore | Full Stack Medical E-commerce Platform
+- Developed RESTful backend APIs with role-based authentication (Admin, Seller, Customer)
+- Designed PostgreSQL database schema using Prisma ORM
+- Implemented cart, order, and review systems
+- Built responsive frontend using Next.js with scalable modular architecture
+
+3) Restaurant Management System
+- Built full-stack web application using React.js and Node.js/Express
+- Implemented menu management, reservation handling, and real-time order tracking
+- Designed REST APIs and used MongoDB for efficient data storage
+
+EDUCATION
+International University of Business Agriculture and Technology (IUBAT)
+Bachelor of Computer Science and Engineering (BCSE)
+Sep 2022 - Aug 2026 (Expected)
+CGPA: 3.20 / 4.00
+IUBAT, Dhaka, Bangladesh
+
+NDMSC
+Higher Secondary Certificate (Science)
+Jul 2019 - Dec 2021
+GPA: 4.50 / 5.00
+Uttara, Dhaka, Bangladesh
