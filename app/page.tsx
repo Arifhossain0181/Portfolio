@@ -1,82 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { useEffect, useMemo, useRef, useState } from 'react';
-
-type Project = {
-  name: string;
-  emoji: string;
-  label: string;
-  desc: string;
-  stack: string[];
-  bg: string;
-  longDesc: string;
-  challenges: string[];
-  future: string;
-  live: string;
-  github: string;
-};
-
-const projects: Project[] = [
-  {
-    name: 'EcoSpark Hub',
-    emoji: '🌱',
-    label: 'Full Stack',
-    desc: 'Sustainability platform with role-based dashboards, idea voting, nested comments, and Stripe-gated access.',
-    stack: ['Next.js', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
-    bg: 'linear-gradient(135deg,#13261d,#1f4a36)',
-    longDesc:
-      'EcoSpark Hub is a full-stack sustainability portal where users post ideas, vote, and discuss in nested threads. It includes role-based dashboards and Stripe integration for controlled access.',
-    challenges: [
-      'Designing reliable Stripe webhook flow for gated features',
-      'Implementing nested comments with efficient query patterns',
-      'Balancing flexible filtering and sorting with performance',
-    ],
-    future:
-      'Add sustainability score analytics, mentor matching, and automated impact reports.',
-    live: '#',
-    github: 'https://github.com/Arifhossain0181',
-  },
-  {
-    name: 'Medistore',
-    emoji: '💊',
-    label: 'E-Commerce',
-    desc: 'Medical e-commerce system with role-based auth for Admin, Seller, and Customer plus order workflows.',
-    stack: ['Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'REST API'],
-    bg: 'linear-gradient(135deg,#12213a,#1c3762)',
-    longDesc:
-      'Medistore is a full-stack medical e-commerce application with secure role-based authentication, cart/order/review modules, and scalable backend APIs.',
-    challenges: [
-      'Designing clean modular architecture for multiple user roles',
-      'Building transactional order handling with proper validation',
-      'Keeping API responses consistent across frontend modules',
-    ],
-    future: 'Prescription verification flow, shipment tracking, and seller analytics dashboard.',
-    live: '#',
-    github: 'https://github.com/Arifhossain0181',
-  },
-  {
-    name: 'Restaurant Management System',
-    emoji: '🍽️',
-    label: 'Operations App',
-    desc: 'Restaurant workflow app with reservations, menu management, and real-time order tracking.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'REST APIs'],
-    bg: 'linear-gradient(135deg,#3b2413,#6f3d19)',
-    longDesc:
-      'A practical restaurant operations platform that supports menu management, reservation handling, and live order updates for service teams.',
-    challenges: [
-      'Coordinating real-time order updates across active sessions',
-      'Structuring MongoDB documents for fast dashboard queries',
-      'Keeping reservation and order flows easy for staff',
-    ],
-    future: 'Table analytics, kitchen display module, and payment reconciliation reports.',
-    live: '#',
-    github: 'https://github.com/Arifhossain0181',
-  },
-];
+import { projects } from './data/projects';
 
 const skills = [
   'Next.js',
@@ -95,7 +25,6 @@ const roles = ['Full Stack Developer', 'Frontend Engineer', 'Backend Builder', '
 
 export default function Home() {
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [activeProject, setActiveProject] = useState<number | null>(null);
   const [typed, setTyped] = useState('Available for work');
   const [hovering, setHovering] = useState(false);
 
@@ -248,10 +177,6 @@ export default function Home() {
     document.body.classList.toggle('cursor-hover', hovering);
   }, [hovering]);
 
-  useEffect(() => {
-    document.body.style.overflow = activeProject !== null ? 'hidden' : '';
-  }, [activeProject]);
-
   return (
     <>
       <div id="cursor" ref={cursorRef} />
@@ -266,7 +191,8 @@ export default function Home() {
 
       <nav id="navbar">
         <a href="#hero" className="nav-logo">
-          Arif<span>.</span>
+          <img src="/logo.png" alt="Arif Hossen logo" className="nav-logo-icon" />
+          <span>Arif</span>
         </a>
         <ul className="nav-links">
           <li><a href="#about">About</a></li>
@@ -285,7 +211,7 @@ export default function Home() {
       </nav>
 
       <div className={`mobile-menu ${mobileMenu ? 'open' : ''}`}>
-        {['about', 'skills', 'education', 'projects', 'contact'].map((item) => (
+        {['about', 'skills', 'education', 'experience', 'projects', 'contact'].map((item) => (
           <a key={item} href={`#${item}`} onClick={() => setMobileMenu(false)}>
             {item.charAt(0).toUpperCase() + item.slice(1)}
           </a>
@@ -316,12 +242,7 @@ export default function Home() {
 
         <div className="hero-visual">
           <div className="photo-card">
-            <div className="photo-placeholder">
-              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
-              </svg>
-              <span>Add your photo</span>
-            </div>
+            <img className="profile-photo" src="/nanobana-generated-image.jpg" alt="Arif Hossen portrait" />
             <div className="photo-info">
               <div className="photo-name">Arif Hossen</div>
               <div className="photo-role">// Full Stack Developer</div>
@@ -373,6 +294,10 @@ export default function Home() {
                 </p>
                 <p>
                   I enjoy solving real-world product problems with clean architecture and maintainable code.
+                </p>
+                <p>
+                  My journey started with simple HTML/CSS pages and grew into full-stack engineering. Outside programming,
+                  I enjoy football, strategy games, and mentoring junior learners in my community.
                 </p>
               </div>
               <div className="about-stats reveal">
@@ -511,12 +436,11 @@ export default function Home() {
               <motion.div
                 className="project-card reveal"
                 key={project.name}
-                onClick={() => setActiveProject(i)}
                 whileHover={{ y: -8 }}
                 transition={{ duration: 0.2 }}
               >
                 <div className="project-img">
-                  <div className="project-img-bg" style={{ background: project.bg }}>{project.emoji}</div>
+                  <img className="project-img-bg" src={project.image} alt={`${project.name} project image`} />
                   <div className="project-num">0{i + 1}</div>
                   <div className="project-label">{project.label}</div>
                 </div>
@@ -528,7 +452,9 @@ export default function Home() {
                       <span className="stack-tag" key={s}>{s}</span>
                     ))}
                   </div>
-                  <div className="project-footer"><button className="btn-view">View Details <span className="btn-arrow">→</span></button></div>
+                  <div className="project-footer">
+                    <Link className="btn-view" href={`/projects/${project.slug}`}>View Details <span className="btn-arrow">→</span></Link>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -547,6 +473,7 @@ export default function Home() {
             <div className="contact-info">
               <div className="contact-item reveal"><div className="contact-icon">📧</div><div><div className="contact-detail-label">Email</div><div className="contact-detail-val">22303050@iubat.edu</div></div></div>
               <div className="contact-item reveal"><div className="contact-icon">📱</div><div><div className="contact-detail-label">Phone</div><div className="contact-detail-val">01309699100</div></div></div>
+              <div className="contact-item reveal"><div className="contact-icon">💬</div><div><div className="contact-detail-label">WhatsApp</div><div className="contact-detail-val">01309699100</div></div></div>
               <div className="contact-item reveal"><div className="contact-icon">📍</div><div><div className="contact-detail-label">Location</div><div className="contact-detail-val">Dhaka, Gazipur</div></div></div>
               <div className="contact-social-box reveal">
                 <div className="contact-social-label">// also find me on</div>
@@ -572,32 +499,15 @@ export default function Home() {
       <footer>
         <div className="container">
           <div className="footer-inner">
-            <div className="footer-logo">Arif<span>.</span>Hossen</div>
+            <div className="footer-logo">
+              <img src="/logo.png" alt="Arif Hossen logo" className="footer-logo-icon" />
+              <span>Arif</span>.Hossen
+            </div>
             <div className="footer-copy">© 2026 Arif Hossen. Crafted with focus.</div>
             <div className="footer-links"><a href="#hero">Top</a><a href="#projects">Work</a><a href="#contact">Contact</a></div>
           </div>
         </div>
       </footer>
-
-      <div className={`modal-overlay ${activeProject !== null ? 'open' : ''}`} onClick={() => setActiveProject(null)}>
-        {activeProject !== null ? (
-          <div className="modal" onClick={(event) => event.stopPropagation()}>
-            <div className="modal-hero" style={{ background: projects[activeProject].bg }}>
-              <span style={{ fontSize: 80 }}>{projects[activeProject].emoji}</span>
-              <button className="modal-close" onClick={() => setActiveProject(null)}>✕</button>
-            </div>
-            <div className="modal-body">
-              <h2 className="modal-title">{projects[activeProject].name}</h2>
-              <span className="modal-tag">// {projects[activeProject].label}</span>
-              <div className="modal-section"><h4>Tech Stack</h4><div className="modal-stack">{projects[activeProject].stack.map((s) => <span key={s} className="stack-tag" style={{ fontSize: 13, padding: '6px 14px' }}>{s}</span>)}</div></div>
-              <div className="modal-section"><h4>About the Project</h4><p>{projects[activeProject].longDesc}</p></div>
-              <div className="modal-section"><h4>Challenges Faced</h4><ul className="modal-challenges">{projects[activeProject].challenges.map((c) => <li key={c}>{c}</li>)}</ul></div>
-              <div className="modal-section"><h4>Future Plans</h4><p>{projects[activeProject].future}</p></div>
-              <div className="modal-section"><h4>Links</h4><div className="modal-links"><a href={projects[activeProject].live} className="modal-link primary" target="_blank" rel="noreferrer">🌐 Live Demo</a><a href={projects[activeProject].github} className="modal-link secondary" target="_blank" rel="noreferrer">⚙️ GitHub Repo</a></div></div>
-            </div>
-          </div>
-        ) : null}
-      </div>
     </>
   );
 }

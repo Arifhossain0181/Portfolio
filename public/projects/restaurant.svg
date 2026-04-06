@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Restaurant Management System preview">
+  <defs><linearGradient id="a" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3f2513"/><stop offset="1" stop-color="#6d3e1a"/></linearGradient></defs>
+  <rect width="1200" height="700" fill="url(#a)"/>
+  <rect x="90" y="90" width="1020" height="520" rx="20" fill="#2f1b0f" stroke="#e8ff6b"/>
+  <text x="140" y="170" fill="#e8ff6b" font-size="44" font-family="Arial, sans-serif">Restaurant Management System</text>
+  <circle cx="980" cy="160" r="35" fill="#ffb67a"/>
+</svg>

@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   title: 'Arif Hossen - Full Stack Developer',
   description:
     'Portfolio of Arif Hossen, Full Stack Engineer building scalable web apps with modern technologies.',
+  icons: {
+    icon: '/logo.png',
+    shortcut: '/logo.png',
+    apple: '/logo.png',
+  },
 };
 
 export default function RootLayout({
@@ -33,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${syne.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning className={`${syne.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}>
         {children}
       </body>
     </html>
