@@ -16,9 +16,49 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'bazarri',
+    name: 'Bazarri',
+    image: 'restaurant.svg',
+    emoji: '🛍️',
+    label: 'Selected Work',
+    desc: 'Modern marketplace experience for browsing products and managing an online shopping journey.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'REST API'],
+    bg: 'linear-gradient(135deg,#13261d,#2f6847)',
+    longDesc:
+      'Bazarri is a polished marketplace experience focused on clear product discovery, responsive layouts, and a smooth customer shopping flow.',
+    challenges: [
+      'Creating a responsive storefront that works across device sizes',
+      'Organizing product discovery into a simple, intuitive browsing flow',
+      'Keeping shared UI patterns consistent across marketplace screens',
+    ],
+    future: 'Add checkout, order tracking, seller tools, and personalized product recommendations.',
+    live: 'https://bazarri.vercel.app',
+    github: 'https://github.com/Arifhossain0181',
+  },
+  {
+    slug: 'sms-client-green',
+    name: 'SMS Client Green',
+    image: 'coffee-gemini.png',
+    emoji: '💬',
+    label: 'Selected Work',
+    desc: 'Responsive client application with a clean interface for managing communication-focused workflows.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    bg: 'linear-gradient(135deg,#102b2b,#1d665e)',
+    longDesc:
+      'SMS Client Green is a responsive client-side application designed around a focused interface and reusable components for communication workflows.',
+    challenges: [
+      'Designing a clear interface for communication-heavy workflows',
+      'Building reusable components that keep the experience consistent',
+      'Maintaining responsive behavior across desktop and mobile layouts',
+    ],
+    future: 'Add message history, delivery states, contact management, and notification preferences.',
+    live: 'https://sms-client-green.vercel.app',
+    github: 'https://github.com/Arifhossain0181',
+  },
+  {
     slug: 'ecospark-hub',
     name: 'EcoSpark Hub',
-    image: '/projects/ecospark.svg',
+    image: 'ecospark-logo.svg',
     emoji: '🌱',
     label: 'Full Stack',
     desc: 'Sustainability platform with role-based dashboards, idea voting, nested comments, and Stripe-gated access.',
@@ -39,7 +79,7 @@ export const projects: Project[] = [
   {
     slug: 'medistore',
     name: 'Medistore',
-    image: '/projects/medistore.svg',
+    image: 'medistore-logo.png',
     emoji: '💊',
     label: 'E-Commerce',
     desc: 'Medical e-commerce system with role-based auth for Admin, Seller, and Customer plus order workflows.',
@@ -59,7 +99,8 @@ export const projects: Project[] = [
   {
     slug: 'coffee-store-client',
     name: 'Coffee Store Client',
-    image: '/projects/restaurant.svg',
+    image: 'coffee-gemini.png',
+    
     emoji: '☕',
     label: 'Auth & Dashboard',
     desc: 'Coffee shop client app with authentication, protected routes, and order management UI.',

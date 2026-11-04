@@ -1,23 +1,24 @@
 import type { Metadata } from 'next';
-import { DM_Sans, JetBrains_Mono, Syne } from 'next/font/google';
+import { Playfair_Display, Lora, Fira_Code } from 'next/font/google';
 import './globals.css';
 
-const syne = Syne({
+const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
   variable: '--font-display',
 });
 
-const dmSans = DM_Sans({
+const lora = Lora({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-body',
 });
 
-const jetBrainsMono = JetBrains_Mono({
+const firaCode = Fira_Code({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['300', '400', '500'],
   variable: '--font-mono',
 });
 
@@ -39,7 +40,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className={`${syne.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}>
+      <body
+        suppressHydrationWarning
+        className={`${playfairDisplay.variable} ${lora.variable} ${firaCode.variable}`}
+      >
         {children}
       </body>
     </html>

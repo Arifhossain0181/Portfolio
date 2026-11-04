@@ -1,7 +1,7 @@
 ARIF HOSSEN
 Full Stack Developer
 Phone: 01309699100
-Email: 22303050@iubat.edu
+Email: tanvir01tec@gmail.com
 Location: Dhaka, Gazipur
 LinkedIn: linkedin.com/in/Arifhossen
 GitHub: github.com/GithubArifhoss0181
@@ -10,12 +10,17 @@ PROFESSIONAL SUMMARY
 Motivated Full Stack Engineer and CSE undergraduate (Expected 2026) with hands-on experience building scalable web applications using Next.js, React, Node.js, Express, PostgreSQL, and Prisma. Strong understanding of RESTful APIs, database design, and Git-based workflows. Eager to contribute to real-world product development.
 
 TECHNICAL SKILLS
-Frontend: Next.js (App Router), React.js, Tailwind CSS, TypeScript, TanStack Query, Axios
-Backend: Node.js, Express.js
-Database & ORM: PostgreSQL, Prisma ORM, MongoDB
-Tools & Security: JWT Auth, Stripe Integration, Git, RESTful APIs, OAuth, AI-assisted workflows, Prompt Engineering
+Frontend: Next.js (App Router), React.js, TypeScript, Tailwind CSS, TanStack Query, Zustand, Axios
+Backend: Node.js, Express.js, NestJS, Socket.IO, Redis, RAG
+Database & ORM: PostgreSQL, Prisma ORM, MongoDB, Supabase
+Tools & Security: Docker, Prompt Engineering, AI-Assisted, GitHub Copilot, Cursor, JWT Auth, OAuth, Stripe Integration, Git, RESTful APIs
+Soft Skills: Problem Solving, Team Collaboration, Communication, Adaptability, Time Management
 
 EXPERIENCE
+Software Engineering Intern, Smart Technologies (BD) Ltd.
+Internship
+Worked as an intern at Smart Technologies (BD) Ltd., contributing to practical software development workflows and gaining experience with professional engineering practices.
+
 Campus Ambassador, ICT Olympiad Bangladesh
 Jan 2024 - Jul 2025
 Contributed to tech-related initiatives and community building. Promoted technology education and programming competitions among students. Organized outreach and increased student participation.

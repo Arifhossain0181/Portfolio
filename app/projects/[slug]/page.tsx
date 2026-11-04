@@ -31,7 +31,7 @@ export default async function ProjectDetailsPage({ params }: Params) {
         <h1 className="section-title project-details-title">{project.name}</h1>
         <p className="project-details-label">{project.label}</p>
 
-        <img src={project.image} alt={`${project.name} project preview`} className="project-details-image" />
+        <img src={`/projects/${project.image}`} alt={`${project.name} project preview`} className="project-details-image" />
 
         <section className="project-details-card">
           <h3>Main Technology Stack</h3>

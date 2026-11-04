@@ -5,7 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { projects } from './data/projects';
 
 const skills = [
@@ -14,24 +14,56 @@ const skills = [
   'React',
   'Node.js',
   'Express',
+  'NestJS',
+  'Socket.IO',
+  'Redis',
+  'RAG',
   'Prisma',
   'PostgreSQL',
   'MongoDB',
+  'Supabase',
   'JWT',
+  'OAuth',
   'Stripe',
+  'Docker',
+  'Git',
 ];
 
-const roles = ['Full Stack Developer', 'Frontend Engineer', 'Backend Builder', 'Problem Solver'];
+const roles = [
+  'Full Stack Developer',
+  'Frontend Engineer',
+  'React Specialist',
+  'Open Source Contributor',
+];
 
 export default function Home() {
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [typed, setTyped] = useState('Available for work');
+  const [typed, setTyped] = useState('');
   const [hovering, setHovering] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+  const [formStatus, setFormStatus] = useState<{ type: 'idle' | 'success' | 'error'; message: string }>({
+    type: 'idle',
+    message: '',
+  });
 
   const cursorRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
 
   const marquee = useMemo(() => [...skills, ...skills, ...skills], []);
+
+  useEffect(() => {
+    document.body.classList.add('custom-cursor-enabled');
+
+    return () => {
+      document.body.classList.remove('custom-cursor-enabled');
+    };
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -177,6 +209,67 @@ export default function Home() {
     document.body.classList.toggle('cursor-hover', hovering);
   }, [hovering]);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileMenu ? 'hidden' : '';
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenu]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenu(false);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSend = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setFormStatus({ type: 'error', message: 'Please fill in name, email, and message.' });
+      return;
+    }
+
+    try {
+      setSending(true);
+      setFormStatus({ type: 'idle', message: '' });
+
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        const apiMessage =
+          result && typeof result === 'object' && 'error' in result
+            ? String((result as { error?: unknown }).error || '')
+            : '';
+        throw new Error(apiMessage || 'Failed to send message.');
+      }
+
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormStatus({ type: 'success', message: 'Message sent successfully.' });
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Message could not be sent. Please try again.';
+      setFormStatus({ type: 'error', message: errorMessage });
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
     <>
       <div id="cursor" ref={cursorRef} />
@@ -202,8 +295,13 @@ export default function Home() {
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <a href="/Arif-Hossen-Resume.txt" className="nav-cta" download>Download CV</a>
-        <button className="nav-hamburger" onClick={() => setMobileMenu((v) => !v)} aria-label="Toggle menu">
+        <a href="/Arif-Hossen-Resume.pdf" className="nav-cta" download>Download Resume</a>
+        <button
+          className="nav-hamburger"
+          onClick={() => setMobileMenu((v) => !v)}
+          aria-label="Toggle menu"
+          aria-expanded={mobileMenu}
+        >
           <span />
           <span />
           <span />
@@ -216,6 +314,14 @@ export default function Home() {
             {item.charAt(0).toUpperCase() + item.slice(1)}
           </a>
         ))}
+        <a href="/Arif-Hossen-Resume.pdf" download onClick={() => setMobileMenu(false)}>
+          Resume
+        </a>
+        <div className="contact-social-links" style={{ marginTop: 10 }}>
+          <a href="https://github.com/Arifhossain0181" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/arif01-hossen/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://www.facebook.com/passwordkhan114" target="_blank" rel="noreferrer">Facebook ↗</a>
+        </div>
       </div>
 
       <section id="hero">
@@ -232,11 +338,12 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <a href="#projects" className="btn-primary">View My Work <span className="btn-arrow">→</span></a>
-            <a href="/Arif-Hossen-Resume.txt" className="btn-secondary" download>Download Resume <span className="btn-arrow">↓</span></a>
+            <a href="/Arif-Hossen-Resume.pdf" className="btn-secondary" download>Download Resume <span className="btn-arrow">↓</span></a>
           </div>
           <div className="hero-social">
             <a href="https://github.com/Arifhossain0181" target="_blank" rel="noreferrer" className="social-link" title="GitHub">GH</a>
             <a href="https://www.linkedin.com/in/arif01-hossen/" target="_blank" rel="noreferrer" className="social-link" title="LinkedIn">IN</a>
+            <a href="https://www.facebook.com/passwordkhan114" target="_blank" rel="noreferrer" className="social-link" title="Facebook">FB</a>
           </div>
         </div>
 
@@ -281,7 +388,7 @@ export default function Home() {
             <div>
               <div className="section-header reveal">
                 <span className="section-tag">// 01. About Me</span>
-                <h2 className="section-title">The mind behind the <em>code</em></h2>
+                <h2 className="section-title">The mind<br />behind the <em>code</em></h2>
               </div>
               <div className="about-text reveal">
                 <p>
@@ -312,7 +419,40 @@ export default function Home() {
               <div className="about-interests">
                 <h3>Tech Focus</h3>
                 <div className="interest-list">
-                  {['Next.js', 'Node.js', 'PostgreSQL', 'Prisma ORM', 'REST API', 'Auth & Security', 'Payments', 'Scalable UI'].map((tag) => (
+                  {[
+                    'Next.js (App Router)',
+                    'React.js',
+                    'TypeScript',
+                    'Tailwind CSS',
+                    'TanStack Query',
+                    'Zustand',
+                    'Axios',
+                    'Node.js',
+                    'Express.js',
+                    'NestJS',
+                    'Socket.IO',
+                    'Redis',
+                    'RAG',
+                    'PostgreSQL',
+                    'Prisma ORM',
+                    'MongoDB',
+                    'Supabase',
+                    'Docker',
+                    'Prompt Engineering',
+                    'AI-Assisted',
+                    'GitHub Copilot',
+                    'Cursor',
+                    'JWT Auth',
+                    'OAuth',
+                    'Stripe Integration',
+                    'Git',
+                    'RESTful API',
+                    'Problem Solving',
+                    'Team Collaboration',
+                    'Communication',
+                    'Adaptability',
+                    'Time Management',
+                  ].map((tag) => (
                     <div className="interest-tag" key={tag}>{tag}</div>
                   ))}
                 </div>
@@ -337,11 +477,11 @@ export default function Home() {
             <div className="skill-category reveal">
               <div className="skill-cat-header"><div className="skill-cat-icon fe">⚡</div><div className="skill-cat-title">Frontend</div></div>
               {[
-                ['Next.js / React', '92%', '.92'],
-                ['TypeScript', '88%', '.88'],
+                ['Next.js (App Router)', '92%', '.92'],
+                ['React.js / TypeScript', '88%', '.88'],
                 ['Tailwind CSS', '90%', '.90'],
-                ['Framer Motion', '78%', '.78'],
-                ['GSAP', '72%', '.72'],
+                ['TanStack Query / Zustand', '82%', '.82'],
+                ['Axios', '84%', '.84'],
               ].map(([name, pct, scale]) => (
                 <div className="skill-item" key={name}>
                   <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
@@ -352,11 +492,11 @@ export default function Home() {
             <div className="skill-category reveal">
               <div className="skill-cat-header"><div className="skill-cat-icon be">🔧</div><div className="skill-cat-title">Backend</div></div>
               {[
-                ['Node.js / Express', '88%', '.88'],
-                ['PostgreSQL', '84%', '.84'],
-                ['Prisma ORM', '86%', '.86'],
-                ['MongoDB', '78%', '.78'],
-                ['REST API Design', '90%', '.90'],
+                ['Node.js / Express.js', '88%', '.88'],
+                ['NestJS / Socket.IO', '80%', '.80'],
+                ['Redis / RAG', '76%', '.76'],
+                ['PostgreSQL / Prisma ORM', '86%', '.86'],
+                ['MongoDB / Supabase', '78%', '.78'],
               ].map(([name, pct, scale]) => (
                 <div className="skill-item" key={name}>
                   <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
@@ -367,15 +507,30 @@ export default function Home() {
             <div className="skill-category reveal">
               <div className="skill-cat-header"><div className="skill-cat-icon to">🛠️</div><div className="skill-cat-title">Tools & Security</div></div>
               {[
-                ['Git / GitHub', '90%', '.90'],
-                ['JWT Auth', '85%', '.85'],
-                ['OAuth', '80%', '.80'],
-                ['Stripe Integration', '82%', '.82'],
-                ['Prompt Engineering', '76%', '.76'],
+                ['Docker / Git', '86%', '.86'],
+                ['Prompt Engineering', '82%', '.82'],
+                ['AI-Assisted / Copilot / Cursor', '84%', '.84'],
+                ['JWT Auth / OAuth', '85%', '.85'],
+                ['Stripe Integration / RESTful API', '82%', '.82'],
               ].map(([name, pct, scale]) => (
                 <div className="skill-item" key={name}>
                   <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
                   <div className="skill-bar"><div className="skill-fill fill-to" style={{ ['--pct' as string]: scale }} /></div>
+                </div>
+              ))}
+            </div>
+            <div className="skill-category reveal">
+              <div className="skill-cat-header"><div className="skill-cat-icon fe">🤝</div><div className="skill-cat-title">Soft Skills</div></div>
+              {[
+                ['Problem Solving', '92%', '.92'],
+                ['Team Collaboration', '88%', '.88'],
+                ['Communication', '86%', '.86'],
+                ['Adaptability', '84%', '.84'],
+                ['Time Management', '82%', '.82'],
+              ].map(([name, pct, scale]) => (
+                <div className="skill-item" key={name}>
+                  <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
+                  <div className="skill-bar"><div className="skill-fill fill-fe" style={{ ['--pct' as string]: scale }} /></div>
                 </div>
               ))}
             </div>
@@ -400,9 +555,18 @@ export default function Home() {
         <div className="container">
           <div className="section-header reveal">
             <span className="section-tag">// 04. Experience</span>
-            <h2 className="section-title">Community <em>leadership</em></h2>
+            <h2 className="section-title">Professional <em>experience</em></h2>
           </div>
           <div className="exp-list">
+            <div className="exp-card reveal">
+              <div>
+                <div className="exp-role">Software Engineering Intern</div>
+                <div className="exp-company">Smart Technologies (BD) Ltd.</div>
+                <div className="exp-desc">Worked as an intern at Smart Technologies (BD) Ltd., contributing to practical software development workflows and gaining experience with professional engineering practices.</div>
+                <div className="exp-tags"><span className="exp-tag">Software Development</span><span className="exp-tag">Engineering</span><span className="exp-tag">Internship</span></div>
+              </div>
+              <span className="exp-period">Internship</span>
+            </div>
             <div className="exp-card reveal">
               <div>
                 <div className="exp-role">Campus Ambassador</div>
@@ -440,7 +604,7 @@ export default function Home() {
                 transition={{ duration: 0.2 }}
               >
                 <div className="project-img">
-                  <img className="project-img-bg" src={project.image} alt={`${project.name} project image`} />
+                  <img className="project-img-bg" src={`/projects/${project.image}`} alt={`${project.name} project image`} />
                   <div className="project-num">0{i + 1}</div>
                   <div className="project-label">{project.label}</div>
                 </div>
@@ -471,7 +635,7 @@ export default function Home() {
           </div>
           <div className="contact-grid">
             <div className="contact-info">
-              <div className="contact-item reveal"><div className="contact-icon">📧</div><div><div className="contact-detail-label">Email</div><div className="contact-detail-val">22303050@iubat.edu</div></div></div>
+              <div className="contact-item reveal"><div className="contact-icon">📧</div><div><div className="contact-detail-label">Email</div><div className="contact-detail-val">tanvir01tec@gmail.com</div></div></div>
               <div className="contact-item reveal"><div className="contact-icon">📱</div><div><div className="contact-detail-label">Phone</div><div className="contact-detail-val">01309699100</div></div></div>
               <div className="contact-item reveal"><div className="contact-icon">💬</div><div><div className="contact-detail-label">WhatsApp</div><div className="contact-detail-val">01309699100</div></div></div>
               <div className="contact-item reveal"><div className="contact-icon">📍</div><div><div className="contact-detail-label">Location</div><div className="contact-detail-val">Dhaka, Gazipur</div></div></div>
@@ -480,18 +644,26 @@ export default function Home() {
                 <div className="contact-social-links">
                   <a href="https://github.com/Arifhossain0181" target="_blank" rel="noreferrer">GitHub ↗</a>
                   <a href="https://www.linkedin.com/in/arif01-hossen/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                  <a href="https://www.facebook.com/passwordkhan114" target="_blank" rel="noreferrer">Facebook ↗</a>
                 </div>
               </div>
             </div>
-            <div className="contact-form reveal-right">
+            <form className="contact-form reveal-right" onSubmit={handleSend}>
               <div className="form-row">
-                <div className="form-group"><label>Name</label><input type="text" placeholder="Your name" /></div>
-                <div className="form-group"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
+                <div className="form-group"><label>Name</label><input type="text" name="name" value={formData.name} onChange={handleInputChange} placeholder="Your name" /></div>
+                <div className="form-group"><label>Email</label><input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="your@email.com" /></div>
               </div>
-              <div className="form-group"><label>Subject</label><input type="text" placeholder="Project inquiry..." /></div>
-              <div className="form-group"><label>Message</label><textarea placeholder="Tell me about your project..." /></div>
-              <button className="btn-primary" style={{ alignSelf: 'flex-start' }}>Send Message <span className="btn-arrow">→</span></button>
-            </div>
+              <div className="form-group"><label>Subject</label><input type="text" name="subject" value={formData.subject} onChange={handleInputChange} placeholder="Project inquiry..." /></div>
+              <div className="form-group"><label>Message</label><textarea name="message" value={formData.message} onChange={handleInputChange} placeholder="Tell me about your project..." /></div>
+              {formStatus.message ? (
+                <p style={{ color: formStatus.type === 'success' ? 'var(--accent2)' : 'var(--accent3)', fontSize: 14 }}>
+                  {formStatus.message}
+                </p>
+              ) : null}
+              <button className="btn-primary" style={{ alignSelf: 'flex-start' }} type="submit" disabled={sending}>
+                {sending ? 'Sending...' : 'Send Message'} <span className="btn-arrow">→</span>
+              </button>
+            </form>
           </div>
         </div>
       </section>

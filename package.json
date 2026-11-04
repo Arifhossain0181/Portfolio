@@ -1,5 +1,5 @@
 {
-  "name": "alex-rahman-portfolio",
+  "name": "arif-hossen-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,9 +12,11 @@
     "framer-motion": "^12.38.0",
     "gsap": "^3.14.2",
     "lenis": "^1.3.21",
-    "next": "15.3.2",
+    "next": "^16.2.2",
+    "pdf-lib": "^1.17.1",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "resend": "^6.10.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.21",
