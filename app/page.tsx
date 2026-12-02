@@ -11,29 +11,34 @@ import { projects } from './data/projects';
 const skills = [
   'Next.js',
   'TypeScript',
+  'JavaScript',
   'React',
   'Node.js',
-  'Express',
+  'Express.js',
   'NestJS',
+  'Python',
   'Socket.IO',
   'Redis',
-  'RAG',
-  'Prisma',
   'PostgreSQL',
+  'Prisma ORM',
   'MongoDB',
   'Supabase',
-  'JWT',
+  'RBAC',
+  'JWT Auth',
   'OAuth',
   'Stripe',
+  'SMTP',
+  'AI/LLM',
   'Docker',
   'Git',
+  'GitHub',
 ];
 
 const roles = [
+  'Software Engineer',
   'Full Stack Developer',
-  'Frontend Engineer',
-  'React Specialist',
-  'Open Source Contributor',
+  'SPSL ERP Developer',
+  'Next.js & Node.js Engineer',
 ];
 
 export default function Home() {
@@ -293,6 +298,7 @@ export default function Home() {
           <li><a href="#education">Education</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#research">Research</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <a href="/Arif-Hossen-Resume.pdf" className="nav-cta" download>Download Resume</a>
@@ -309,7 +315,7 @@ export default function Home() {
       </nav>
 
       <div className={`mobile-menu ${mobileMenu ? 'open' : ''}`}>
-        {['about', 'skills', 'education', 'experience', 'projects', 'contact'].map((item) => (
+        {['about', 'skills', 'education', 'experience', 'projects', 'research', 'contact'].map((item) => (
           <a key={item} href={`#${item}`} onClick={() => setMobileMenu(false)}>
             {item.charAt(0).toUpperCase() + item.slice(1)}
           </a>
@@ -329,12 +335,13 @@ export default function Home() {
           <div className="hero-badge"><span>{typed}</span><span className="typed-cursor">|</span></div>
           <h1 className="hero-title">
             <span className="line"><span>Arif Hossen</span></span>
-            <span className="line"><span className="accent">Full Stack</span></span>
-            <span className="line"><span className="outline">Developer</span></span>
+            <span className="line"><span className="accent">Software</span></span>
+            <span className="line"><span className="outline">Engineer</span></span>
           </h1>
           <p className="hero-desc">
-            Motivated Full Stack Engineer and CSE undergraduate with hands-on experience in Next.js,
-            React, Node.js, Express, PostgreSQL, Prisma, and scalable REST API development.
+            Software Engineer (BCSE, IUBAT) building scalable web apps with Next.js, TypeScript,
+            Node.js, Express, and PostgreSQL. Currently developing and maintaining features on the
+            SPSL ERP system at Smart Technologies.
           </p>
           <div className="hero-actions">
             <a href="#projects" className="btn-primary">View My Work <span className="btn-arrow">→</span></a>
@@ -352,16 +359,16 @@ export default function Home() {
             <img className="profile-photo" src="/nanobana-generated-image.jpg" alt="Arif Hossen portrait" />
             <div className="photo-info">
               <div className="photo-name">Arif Hossen</div>
-              <div className="photo-role">// Full Stack Developer</div>
+              <div className="photo-role">// Software Engineer</div>
             </div>
           </div>
           <div className="floating-badge top">
-            <div className="fb-icon">🚀</div>
-            <div><div className="fb-label">Projects</div><div className="fb-val">3+ Major Apps</div></div>
+            <div className="fb-icon">💼</div>
+            <div><div className="fb-label">Current Role</div><div className="fb-val">Software Engineer</div></div>
           </div>
           <div className="floating-badge bottom">
-            <div className="fb-icon">⭐</div>
-            <div><div className="fb-label">Focus</div><div className="fb-val">Production-ready Web</div></div>
+            <div className="fb-icon">🚀</div>
+            <div><div className="fb-label">Active System</div><div className="fb-val">SPSL ERP &amp; Web</div></div>
           </div>
         </div>
 
@@ -392,26 +399,29 @@ export default function Home() {
               </div>
               <div className="about-text reveal">
                 <p>
-                  Hey! I&apos;m <strong>Arif Hossen</strong>, a full stack developer from Dhaka and Gazipur,
-                  focused on building practical and scalable web applications.
+                  Hey! I&apos;m <strong>Arif Hossen</strong>, a Software Engineer (BCSE, IUBAT) from Gazipur, Dhaka,
+                  focused on building scalable web applications and enterprise platforms.
                 </p>
                 <p>
-                  I work across the full product cycle, from responsive frontend experiences to
-                  backend APIs, auth, payments, and relational data models.
+                  Currently, I am developing and maintaining features on the <strong>SPSL ERP</strong> system at
+                  Smart Technologies (BD) Ltd., working within an established backend architecture, databases, and
+                  REST APIs while keeping new code clean and compatible.
                 </p>
                 <p>
-                  I enjoy solving real-world product problems with clean architecture and maintainable code.
+                  Previously, I worked as a Full Stack Software Engineer Intern at <strong>Zentura Agency</strong>,
+                  and I have hands-on experience across RBAC, JWT/OAuth, Stripe payments, Redis, SMTP, and AI/LLM
+                  integrations.
                 </p>
                 <p>
-                  My journey started with simple HTML/CSS pages and grew into full-stack engineering. Outside programming,
-                  I enjoy football, strategy games, and mentoring junior learners in my community.
+                  Beyond engineering delivery, I am co-authoring submitted research in Explainable AI and machine
+                  learning, and I enjoy mentoring peers through campus tech communities.
                 </p>
               </div>
               <div className="about-stats reveal">
-                <div className="stat-card"><div className="stat-num">3+</div><div className="stat-label">Major Projects</div></div>
-                <div className="stat-card"><div className="stat-num">2026</div><div className="stat-label">Graduation Target</div></div>
-                <div className="stat-card"><div className="stat-num">2+</div><div className="stat-label">Community Roles</div></div>
-                <div className="stat-card"><div className="stat-num">100%</div><div className="stat-label">Learning Driven</div></div>
+                <div className="stat-card"><div className="stat-num">3+</div><div className="stat-label">Featured Full-Stack Apps</div></div>
+                <div className="stat-card"><div className="stat-num">2026</div><div className="stat-label">BCSE Graduation (IUBAT)</div></div>
+                <div className="stat-card"><div className="stat-num">2</div><div className="stat-label">Submitted Research Papers</div></div>
+                <div className="stat-card"><div className="stat-num">2+</div><div className="stat-label">Engineering Roles</div></div>
               </div>
             </div>
 
@@ -422,6 +432,7 @@ export default function Home() {
                   {[
                     'Next.js (App Router)',
                     'React.js',
+                    'JavaScript',
                     'TypeScript',
                     'Tailwind CSS',
                     'TanStack Query',
@@ -430,23 +441,29 @@ export default function Home() {
                     'Node.js',
                     'Express.js',
                     'NestJS',
+                    'Python',
                     'Socket.IO',
                     'Redis',
-                    'RAG',
+                    'RESTful APIs',
+                    'AI/LLM Features',
                     'PostgreSQL',
                     'Prisma ORM',
                     'MongoDB',
                     'Supabase',
-                    'Docker',
-                    'Prompt Engineering',
-                    'AI-Assisted',
-                    'GitHub Copilot',
-                    'Cursor',
+                    'ERP Workflows',
+                    'RBAC',
                     'JWT Auth',
                     'OAuth',
                     'Stripe Integration',
+                    'SMTP',
+                    'Docker',
                     'Git',
-                    'RESTful API',
+                    'GitHub',
+                    'GitHub Copilot',
+                    'Cursor',
+                    'Gemini Pro',
+                    'Claude',
+                    'Prompt Engineering',
                     'Problem Solving',
                     'Team Collaboration',
                     'Communication',
@@ -458,9 +475,10 @@ export default function Home() {
                 </div>
               </div>
               <div className="timeline">
-                <div className="tl-item reveal"><div className="tl-year">2023</div><div className="tl-title">IUBAT IT Society</div><div className="tl-desc">Worked on tech awareness and student engagement.</div></div>
-                <div className="tl-item reveal"><div className="tl-year">2024</div><div className="tl-title">Campus Ambassador</div><div className="tl-desc">Promoted programming competitions and outreach.</div></div>
-                <div className="tl-item reveal"><div className="tl-year">2025</div><div className="tl-title">Production Projects</div><div className="tl-desc">Built scalable full-stack applications using modern stack.</div></div>
+                <div className="tl-item reveal"><div className="tl-year">2023</div><div className="tl-title">IUBAT IT Society</div><div className="tl-desc">Contributed to tech initiatives, workshops, and community building at IUBAT.</div></div>
+                <div className="tl-item reveal"><div className="tl-year">2024</div><div className="tl-title">Campus Ambassador</div><div className="tl-desc">Promoted tech education and programming competitions with ICT Olympiad Bangladesh.</div></div>
+                <div className="tl-item reveal"><div className="tl-year">2025</div><div className="tl-title">Zentura Agency &amp; Level 2</div><div className="tl-desc">Built full-stack client projects and completed Web Development Level 2 training.</div></div>
+                <div className="tl-item reveal"><div className="tl-year">2026</div><div className="tl-title">Smart Technologies (BD) Ltd.</div><div className="tl-desc">Software Engineer building and maintaining enterprise SPSL ERP features.</div></div>
               </div>
             </div>
           </div>
@@ -478,10 +496,10 @@ export default function Home() {
               <div className="skill-cat-header"><div className="skill-cat-icon fe">⚡</div><div className="skill-cat-title">Frontend</div></div>
               {[
                 ['Next.js (App Router)', '92%', '.92'],
-                ['React.js / TypeScript', '88%', '.88'],
-                ['Tailwind CSS', '90%', '.90'],
-                ['TanStack Query / Zustand', '82%', '.82'],
-                ['Axios', '84%', '.84'],
+                ['React.js / TypeScript', '90%', '.90'],
+                ['JavaScript / Tailwind CSS', '90%', '.90'],
+                ['TanStack Query / Zustand', '84%', '.84'],
+                ['Axios', '85%', '.85'],
               ].map(([name, pct, scale]) => (
                 <div className="skill-item" key={name}>
                   <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
@@ -492,11 +510,11 @@ export default function Home() {
             <div className="skill-category reveal">
               <div className="skill-cat-header"><div className="skill-cat-icon be">🔧</div><div className="skill-cat-title">Backend</div></div>
               {[
-                ['Node.js / Express.js', '88%', '.88'],
-                ['NestJS / Socket.IO', '80%', '.80'],
-                ['Redis / RAG', '76%', '.76'],
-                ['PostgreSQL / Prisma ORM', '86%', '.86'],
-                ['MongoDB / Supabase', '78%', '.78'],
+                ['Node.js / Express.js', '90%', '.90'],
+                ['NestJS / Socket.IO', '82%', '.82'],
+                ['Python', '78%', '.78'],
+                ['Redis', '80%', '.80'],
+                ['RESTful APIs', '90%', '.90'],
               ].map(([name, pct, scale]) => (
                 <div className="skill-item" key={name}>
                   <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
@@ -505,13 +523,13 @@ export default function Home() {
               ))}
             </div>
             <div className="skill-category reveal">
-              <div className="skill-cat-header"><div className="skill-cat-icon to">🛠️</div><div className="skill-cat-title">Tools & Security</div></div>
+              <div className="skill-cat-header"><div className="skill-cat-icon to">🗄️</div><div className="skill-cat-title">Databases &amp; ORM</div></div>
               {[
-                ['Docker / Git', '86%', '.86'],
-                ['Prompt Engineering', '82%', '.82'],
-                ['AI-Assisted / Copilot / Cursor', '84%', '.84'],
-                ['JWT Auth / OAuth', '85%', '.85'],
-                ['Stripe Integration / RESTful API', '82%', '.82'],
+                ['PostgreSQL', '88%', '.88'],
+                ['Prisma ORM', '88%', '.88'],
+                ['MongoDB', '80%', '.80'],
+                ['Supabase', '78%', '.78'],
+                ['Relational Schema Design', '86%', '.86'],
               ].map(([name, pct, scale]) => (
                 <div className="skill-item" key={name}>
                   <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
@@ -520,13 +538,42 @@ export default function Home() {
               ))}
             </div>
             <div className="skill-category reveal">
+              <div className="skill-cat-header"><div className="skill-cat-icon to">🛠️</div><div className="skill-cat-title">Systems &amp; Integration</div></div>
+              {[
+                ['ERP Workflows / RBAC', '88%', '.88'],
+                ['JWT Auth / OAuth', '88%', '.88'],
+                ['Stripe Integration / SMTP', '84%', '.84'],
+                ['REST API Integration / AI/LLM', '85%', '.85'],
+                ['Docker / Git / GitHub', '86%', '.86'],
+              ].map(([name, pct, scale]) => (
+                <div className="skill-item" key={name}>
+                  <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
+                  <div className="skill-bar"><div className="skill-fill fill-to" style={{ ['--pct' as string]: scale }} /></div>
+                </div>
+              ))}
+            </div>
+            <div className="skill-category reveal">
+              <div className="skill-cat-header"><div className="skill-cat-icon be">🤖</div><div className="skill-cat-title">AI-Assisted Dev</div></div>
+              {[
+                ['GitHub Copilot / Cursor', '88%', '.88'],
+                ['Gemini Pro / Claude', '86%', '.86'],
+                ['Prompt Engineering', '85%', '.85'],
+                ['AI/LLM Feature Integration', '82%', '.82'],
+              ].map(([name, pct, scale]) => (
+                <div className="skill-item" key={name}>
+                  <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
+                  <div className="skill-bar"><div className="skill-fill fill-be" style={{ ['--pct' as string]: scale }} /></div>
+                </div>
+              ))}
+            </div>
+            <div className="skill-category reveal">
               <div className="skill-cat-header"><div className="skill-cat-icon fe">🤝</div><div className="skill-cat-title">Soft Skills</div></div>
               {[
                 ['Problem Solving', '92%', '.92'],
                 ['Team Collaboration', '88%', '.88'],
-                ['Communication', '86%', '.86'],
-                ['Adaptability', '84%', '.84'],
-                ['Time Management', '82%', '.82'],
+                ['English Communication', '88%', '.88'],
+                ['Adaptability', '86%', '.86'],
+                ['Time Management', '84%', '.84'],
               ].map(([name, pct, scale]) => (
                 <div className="skill-item" key={name}>
                   <div className="skill-row"><span className="skill-name">{name}</span><span className="skill-pct">{pct}</span></div>
@@ -545,8 +592,9 @@ export default function Home() {
             <h2 className="section-title">Academic <em>foundation</em></h2>
           </div>
           <div className="edu-grid">
-            <div className="edu-card reveal"><div className="edu-icon">🎓</div><div className="edu-year">Sep 2022 - Aug 2026 (Expected)</div><div className="edu-degree">B.Sc. in CSE</div><div className="edu-school">IUBAT, Dhaka</div><div className="edu-grade">CGPA: 3.20 / 4.00</div></div>
-            <div className="edu-card reveal"><div className="edu-icon">📚</div><div className="edu-year">Jul 2019 - Dec 2021</div><div className="edu-degree">Higher Secondary Certificate (Science)</div><div className="edu-school">NDMSC</div><div className="edu-grade">GPA: 4.50 / 5.00</div></div>
+            <div className="edu-card reveal"><div className="edu-icon">🎓</div><div className="edu-year">Sep 2022 - May 2026</div><div className="edu-degree">Bachelor of Computer Science and Engineering (BCSE)</div><div className="edu-school">International University of Business Agriculture and Technology (IUBAT), Dhaka</div><div className="edu-grade">CGPA: 3.20 / 4.00</div></div>
+            <div className="edu-card reveal"><div className="edu-icon">📚</div><div className="edu-year">Jul 2019 - Dec 2021</div><div className="edu-degree">Higher Secondary Certificate (HSC) — Science</div><div className="edu-school">NDMHSC</div><div className="edu-grade">GPA: 4.50 / 5.00</div></div>
+            <div className="edu-card reveal"><div className="edu-icon">🏫</div><div className="edu-year">Jan 2017 - Feb 2019</div><div className="edu-degree">Secondary School Certificate (SSC) — Science</div><div className="edu-school">NDMHSC</div><div className="edu-grade">GPA: 4.56 / 5.00</div></div>
           </div>
         </div>
       </section>
@@ -560,28 +608,41 @@ export default function Home() {
           <div className="exp-list">
             <div className="exp-card reveal">
               <div>
-                <div className="exp-role">Software Engineering Intern</div>
+                <div className="exp-role">Software Engineer</div>
                 <div className="exp-company">Smart Technologies (BD) Ltd.</div>
-                <div className="exp-desc">Worked as an intern at Smart Technologies (BD) Ltd., contributing to practical software development workflows and gaining experience with professional engineering practices.</div>
-                <div className="exp-tags"><span className="exp-tag">Software Development</span><span className="exp-tag">Engineering</span><span className="exp-tag">Internship</span></div>
+                <div className="exp-desc">Working on SPSL ERP, an existing enterprise ERP system, developing, maintaining and improving features across the frontend and backend. Navigating an established backend architecture, databases, APIs, and internal systems while keeping new code clean, organized, and compatible, troubleshooting bugs, and translating business requirements into functional features.</div>
+                <div className="exp-tags"><span className="exp-tag">SPSL ERP</span><span className="exp-tag">Frontend &amp; Backend</span><span className="exp-tag">REST APIs</span><span className="exp-tag">Databases</span></div>
               </div>
-              <span className="exp-period">Internship</span>
+              <span className="exp-period">Current Role</span>
             </div>
             <div className="exp-card reveal">
               <div>
+                <div className="exp-role">Software Engineer Intern (Full Stack)</div>
+                <div className="exp-company">Zentura Agency</div>
+                <div className="exp-desc">Worked on full-stack web projects for agency clients using Next.js, TypeScript, Node.js, and PostgreSQL. Built responsive UI components and integrated REST APIs while collaborating with the team in an agency workflow.</div>
+                <div className="exp-tags"><span className="exp-tag">Next.js</span><span className="exp-tag">TypeScript</span><span className="exp-tag">Node.js</span><span className="exp-tag">PostgreSQL</span></div>
+              </div>
+              <span className="exp-period">Internship</span>
+            </div>
+          </div>
+
+          <div className="exp-subhead reveal">// Volunteer Experience</div>
+          <div className="exp-list">
+            <div className="exp-card reveal">
+              <div>
                 <div className="exp-role">Campus Ambassador</div>
-                <div className="exp-company">ICT Olympiad Bangladesh</div>
-                <div className="exp-desc">Contributed to tech-related initiatives and community building. Promoted technology education and programming competitions among students.</div>
-                <div className="exp-tags"><span className="exp-tag">Outreach</span><span className="exp-tag">Community</span><span className="exp-tag">Events</span></div>
+                <div className="exp-company">ICT Olympiad Bangladesh · IUBAT, Dhaka</div>
+                <div className="exp-desc">Promoted technology education and programming competitions among students across the university. Organized outreach activities and increased student participation in national tech events.</div>
+                <div className="exp-tags"><span className="exp-tag">Outreach</span><span className="exp-tag">Tech Events</span><span className="exp-tag">Competitions</span></div>
               </div>
               <span className="exp-period">Jan 2024 - Jul 2025</span>
             </div>
             <div className="exp-card reveal">
               <div>
-                <div className="exp-role">IUBAT IT Society</div>
-                <div className="exp-company">Student Tech Community</div>
-                <div className="exp-desc">Supported programming engagement initiatives and helped increase student participation in technical activities.</div>
-                <div className="exp-tags"><span className="exp-tag">Leadership</span><span className="exp-tag">Mentoring</span></div>
+                <div className="exp-role">Member — IUBAT IT Society</div>
+                <div className="exp-company">Uttara, Dhaka, Bangladesh</div>
+                <div className="exp-desc">Contributed to tech-related initiatives, workshops, and community building activities at IUBAT.</div>
+                <div className="exp-tags"><span className="exp-tag">Workshops</span><span className="exp-tag">Community Building</span></div>
               </div>
               <span className="exp-period">Jan 2023 - Jan 2024</span>
             </div>
@@ -626,10 +687,80 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="research">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-tag">// 06. Research &amp; Credentials</span>
+            <h2 className="section-title">Publications &amp; <em>recognition</em></h2>
+          </div>
+
+          <div className="research-grid">
+            <div className="research-card reveal">
+              <div className="research-top">
+                <span className="research-venue">Conference: ICCEFRONT</span>
+                <span className="research-badge">Submitted</span>
+              </div>
+              <h3 className="research-title">
+                Explainable Hybrid CNN-Transformer for Follicle Level Hair Density Mapping in Androgenic Alopecia
+              </h3>
+              <p className="research-meta">
+                Co-authors: Md. Arif, Md. Nazir Ahmed, Md. Abir Hossen
+              </p>
+              <p className="research-meta">Submitted: March 30</p>
+            </div>
+
+            <div className="research-card reveal">
+              <div className="research-top">
+                <span className="research-venue">IUBAT, Dhaka</span>
+                <span className="research-badge">Submitted</span>
+              </div>
+              <h3 className="research-title">
+                Cyber Bullying Detection Using Ensemble Machine Learning with Advanced Feature Engineering
+              </h3>
+              <p className="research-meta">Supervisor: Md. Min Khayer, Lecturer</p>
+              <p className="research-meta">Expected Completion: 24/5/26</p>
+            </div>
+          </div>
+
+          <div className="credentials-grid">
+            <div className="credential-card reveal">
+              <div className="credential-tag">Courses &amp; Certifications</div>
+              <div className="credential-title">Complete Web Development — Level 2</div>
+              <p className="credential-text">
+                Programming Hero (2025 – 2026) · Next.js, React, Node.js, Express, PostgreSQL, Prisma ORM
+              </p>
+            </div>
+
+            <div className="credential-card reveal">
+              <div className="credential-tag">Languages</div>
+              <div className="credential-title">Bilingual Communication</div>
+              <p className="credential-text">
+                <strong>Bengali:</strong> Native<br />
+                <strong>English:</strong> Professional Working Proficiency
+              </p>
+            </div>
+
+            <div className="credential-card reveal">
+              <div className="credential-tag">Academic References</div>
+              <div className="ref-item">
+                <div className="ref-name">Prof. Dr. Utpal Kanti Das</div>
+                <div className="ref-role">Chair — CSE Department (IUBAT), Dhaka</div>
+                <div className="ref-contact">ukd@iubat.edu</div>
+              </div>
+              <div className="ref-item">
+                <div className="ref-name">Md. Nazir Ahmed</div>
+                <div className="ref-role">Associate Professor — CSE Department (IUBAT), Dhaka</div>
+                <div className="ref-contact">01827156543 · nazir.cse@iubat.edu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="contact">
         <div className="container">
           <div className="section-header reveal" style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 72px' }}>
-            <span className="section-tag">// 06. Contact</span>
+            <span className="section-tag">// 07. Contact</span>
             <h2 className="section-title">Let&apos;s build something <em>great</em></h2>
             <p style={{ color: 'var(--text2)', marginTop: 16 }}>Have a project idea? Let&apos;s discuss and build it together.</p>
           </div>
@@ -638,7 +769,7 @@ export default function Home() {
               <div className="contact-item reveal"><div className="contact-icon">📧</div><div><div className="contact-detail-label">Email</div><div className="contact-detail-val">tanvir01tec@gmail.com</div></div></div>
               <div className="contact-item reveal"><div className="contact-icon">📱</div><div><div className="contact-detail-label">Phone</div><div className="contact-detail-val">01309699100</div></div></div>
               <div className="contact-item reveal"><div className="contact-icon">💬</div><div><div className="contact-detail-label">WhatsApp</div><div className="contact-detail-val">01309699100</div></div></div>
-              <div className="contact-item reveal"><div className="contact-icon">📍</div><div><div className="contact-detail-label">Location</div><div className="contact-detail-val">Dhaka, Gazipur</div></div></div>
+              <div className="contact-item reveal"><div className="contact-icon">📍</div><div><div className="contact-detail-label">Location</div><div className="contact-detail-val">Gazipur, Dhaka, Bangladesh</div></div></div>
               <div className="contact-social-box reveal">
                 <div className="contact-social-label">// also find me on</div>
                 <div className="contact-social-links">

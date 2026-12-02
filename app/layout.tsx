@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Lora, Fira_Code } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 
 const playfairDisplay = Playfair_Display({
@@ -23,9 +24,9 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  title: 'Arif Hossen - Full Stack Developer',
+  title: 'Arif Hossen - Software Engineer',
   description:
-    'Portfolio of Arif Hossen, Full Stack Engineer building scalable web apps with modern technologies.',
+    'Portfolio of Arif Hossen, Software Engineer building scalable web applications with Next.js, TypeScript, Node.js, Express, and PostgreSQL.',
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',
@@ -45,6 +46,35 @@ export default function RootLayout({
         className={`${playfairDisplay.variable} ${lora.variable} ${firaCode.variable}`}
       >
         {children}
+        {process.env.NODE_ENV === 'development' && (
+          <Script id="dev-strip-extension-attrs" strategy="beforeInteractive">
+            {`(() => {
+  if (typeof window === 'undefined' || window.__bisCleanupInit) return;
+  window.__bisCleanupInit = true;
+  const attr = 'bis_skin_checked';
+  const counts = new WeakMap();
+  const strip = (el) => {
+    if (!(el instanceof Element) || !el.hasAttribute(attr)) return;
+    const count = counts.get(el) || 0;
+    if (count >= 2) return;
+    counts.set(el, count + 1);
+    el.removeAttribute(attr);
+  };
+  document.querySelectorAll('[' + attr + ']').forEach(strip);
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === 'attributes') strip(m.target);
+    }
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: [attr],
+    subtree: true,
+  });
+  setTimeout(() => observer.disconnect(), 3000);
+})();`}
+          </Script>
+        )}
       </body>
     </html>
   );

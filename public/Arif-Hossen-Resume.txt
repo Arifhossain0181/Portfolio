@@ -1,62 +1,84 @@
 ARIF HOSSEN
-Full Stack Developer
+Software Engineer
 Phone: 01309699100
 Email: tanvir01tec@gmail.com
-Location: Dhaka, Gazipur
-LinkedIn: linkedin.com/in/Arifhossen
-GitHub: github.com/GithubArifhoss0181
+Location: Gazipur, Dhaka, Bangladesh
+LinkedIn: https://www.linkedin.com/in/arif01-hossen/ | GitHub: https://github.com/Arifhossain0181
 
 PROFESSIONAL SUMMARY
-Motivated Full Stack Engineer and CSE undergraduate (Expected 2026) with hands-on experience building scalable web applications using Next.js, React, Node.js, Express, PostgreSQL, and Prisma. Strong understanding of RESTful APIs, database design, and Git-based workflows. Eager to contribute to real-world product development.
+Software Engineer (BCSE, IUBAT) building scalable web apps with Next.js, TypeScript, Node.js, Express and PostgreSQL. Currently developing and maintaining features on the SPSL ERP system at Smart Technologies, working within an existing backend, databases and REST APIs. Experienced in RBAC, JWT/OAuth, Stripe, Redis and real-time features. Clean code, clear English communication, and reliable delivery.
 
 TECHNICAL SKILLS
-Frontend: Next.js (App Router), React.js, TypeScript, Tailwind CSS, TanStack Query, Zustand, Axios
-Backend: Node.js, Express.js, NestJS, Socket.IO, Redis, RAG
-Database & ORM: PostgreSQL, Prisma ORM, MongoDB, Supabase
-Tools & Security: Docker, Prompt Engineering, AI-Assisted, GitHub Copilot, Cursor, JWT Auth, OAuth, Stripe Integration, Git, RESTful APIs
+Backend: Node.js, Express.js, NestJS, Socket.IO, Python, Redis, RESTful APIs
+Integration: Stripe, REST API integration, AI/LLM features
+Frontend: Next.js (App Router), React.js, JavaScript, TypeScript, Tailwind CSS, TanStack Query, Zustand, Axios
+Databases & ORM: PostgreSQL, MongoDB, Prisma ORM, Supabase
+Systems & Integration: ERP workflows, Role-Based Access Control (RBAC), JWT Auth, OAuth, Stripe Integration, REST API integration, SMTP, Docker, Git, GitHub
+AI-Assisted Development: GitHub Copilot, Cursor, Gemini Pro, Claude, Prompt Engineering
 Soft Skills: Problem Solving, Team Collaboration, Communication, Adaptability, Time Management
 
 EXPERIENCE
-Software Engineering Intern, Smart Technologies (BD) Ltd.
-Internship
-Worked as an intern at Smart Technologies (BD) Ltd., contributing to practical software development workflows and gaining experience with professional engineering practices.
+Software Engineer | Smart Technologies (BD) Ltd.
+- Working on SPSL ERP, an existing enterprise ERP system, developing, maintaining and improving features across the frontend and backend.
+- Navigating an established codebase: working within the existing backend architecture, databases, APIs and internal systems while keeping new code clean, organized and compatible.
+- Troubleshooting bugs, resolving technical issues and translating business requirements into functional features.
 
-Campus Ambassador, ICT Olympiad Bangladesh
-Jan 2024 - Jul 2025
-Contributed to tech-related initiatives and community building. Promoted technology education and programming competitions among students. Organized outreach and increased student participation.
-
-Leadership Activity: IUBAT IT Society
-Jan 2023 - Jan 2024
-Contributed to student-focused technology and programming initiatives.
+Software Engineer Intern (Full Stack) | Zentura Agency
+- Worked on full-stack web projects for agency clients using Next.js, TypeScript, Node.js and PostgreSQL.
+- Built responsive UI components and integrated REST APIs while collaborating with the team in an agency workflow.
 
 PROJECTS
-1) EcoSpark Hub | Full Stack Sustainability Portal
-- Built a full-stack app using Node.js, Express, TypeScript, and Next.js (App Router)
-- Integrated Stripe payments + webhooks for idea access control
-- Developed voting system, nested comments, filtering, and sorting
-- Implemented role-based dashboards (Admin and Member)
-- Managed database with Prisma ORM + PostgreSQL
+1) Bazaari - Multi-Vendor E-Commerce Platform | Live: https://bazarri.vercel.app | GitHub: https://github.com/Arifhossain0181
+Tech: Next.js, TypeScript, Node.js, Express.js, PostgreSQL, Prisma, Stripe
+- Developed a multi-vendor e-commerce platform with dedicated Buyer, Seller, Admin, and Delivery dashboards, implementing role-based access control (RBAC) and secure JWT authentication.
+- Implemented core e-commerce workflows, including product management, shopping cart, checkout, Stripe payment integration, order tracking, and seller approval.
+- Integrated AI-powered visual product search, enabling users to upload product images and find visually similar items from the product catalog.
 
-2) Medistore | Full Stack Medical E-commerce Platform
-- Developed RESTful backend APIs with role-based authentication (Admin, Seller, Customer)
-- Designed PostgreSQL database schema using Prisma ORM
-- Implemented cart, order, and review systems
-- Built responsive frontend using Next.js with scalable modular architecture
+2) School Management System - Role-Based School Platform | Live: https://sms-client-green.vercel.app | GitHub: https://github.com/Arifhossain0181
+Tech: Next.js, React, TypeScript, Tailwind CSS, TanStack Query, Zustand
+- Developed a role-based ERP-style platform with dedicated dashboards for 8 user roles, including administrators, teachers, students, parents and school staff.
+- Implemented academic and administrative modules for student management, admissions, attendance, homework, examinations, results, timetables, and fee management.
+- Planned AI-powered homework automation to evaluate student submissions, assign marks, and assist teachers with grading, alongside REST API integration and real-time notifications.
 
-3) Restaurant Management System
-- Built full-stack web application using React.js and Node.js/Express
-- Implemented menu management, reservation handling, and real-time order tracking
-- Designed REST APIs and used MongoDB for efficient data storage
+3) Medi-store - Full Stack Medical E-commerce Platform | Live: https://medistore-frontend-nu.vercel.app | GitHub: https://github.com/Arifhossain0181/medistore-frontend
+Tech: Next.js, TypeScript, Node.js, Express, Prisma ORM, PostgreSQL, JWT Auth, REST APIs
+- Built role-based platform (Admin, Seller, Customer) with dashboards for medicines, orders, and categories.
+- Designed PostgreSQL schema with Prisma ORM; implemented cart, checkout, order history, and review system.
+- Developed RESTful APIs with full authentication and authorization; responsive modular frontend.
 
 EDUCATION
-International University of Business Agriculture and Technology (IUBAT)
-Bachelor of Computer Science and Engineering (BCSE)
-Sep 2022 - Aug 2026 (Expected)
-CGPA: 3.20 / 4.00
-IUBAT, Dhaka, Bangladesh
+Bachelor of Computer Science and Engineering (BCSE) - CGPA: 3.20 / 4.00 | Sep 2022 - May 2026
+International University of Business Agriculture and Technology (IUBAT), Dhaka
 
-NDMSC
-Higher Secondary Certificate (Science)
-Jul 2019 - Dec 2021
-GPA: 4.50 / 5.00
-Uttara, Dhaka, Bangladesh
+Higher Secondary Certificate (HSC) - Science - GPA: 4.50 / 5.00 | Jul 2019 - Dec 2021
+NDMHSC
+
+Secondary School Certificate (SSC) - Science - GPA: 4.56 / 5.00 | Jan 2017 - Feb 2019
+NDMHSC
+
+RESEARCH & PUBLICATIONS
+Explainable Hybrid CNN-Transformer for Follicle level Hair density Mapping in Androgenic alopecia | Submitted
+Conference: ICCEFRONT | Co-authors: Md. Arif, Md. Nazir Ahmed, Md. Abir Hossen | Submitted: March 30
+
+Cyber bullying detection using ensemble machine learning with advanced feature engineering | Submitted
+Supervisor: Md. Min Khayer, Lecturer | Institution: International University of Business Agriculture and Technology (IUBAT), Dhaka | Expected Completion: 24/5/26
+
+VOLUNTEER EXPERIENCE
+Campus Ambassador - ICT Olympiad Bangladesh | Jan 2024 - Jul 2025 | IUBAT, Dhaka, Bangladesh
+- Promoted technology education and programming competitions among students across the university.
+- Organized outreach activities and increased student participation in national tech events.
+
+Member - IUBAT IT Society | Jan 2023 - Jan 2024 | Uttara, Dhaka, Bangladesh
+- Contributed to tech-related initiatives, workshops, and community building activities at IUBAT.
+
+COURSES & CERTIFICATIONS
+Complete Web Development - Level 2 | 2025 - 2026
+Programming Hero | Next.js, React, Node.js, Express, PostgreSQL, Prisma ORM
+
+LANGUAGES
+Bengali: Native
+English: Professional Working Proficiency
+
+REFERENCES
+Prof. Dr. Utpal Kanti Das | Chair - CSE Department (IUBAT), Dhaka | ukd@iubat.edu
+Md. Nazir Ahmed | Associate Professor - CSE Department (IUBAT), Dhaka | 01827156543 | nazir.cse@iubat.edu
